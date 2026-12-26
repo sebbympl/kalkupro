@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -79,7 +77,6 @@ button,input{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--green2);outline-offset:3px}
 
-/* Etykieta dostępna dla czytników ekranu */
 .visually-hidden{
   position:absolute;
   width:1px;
@@ -284,6 +281,7 @@ footer a:hover{text-decoration:underline}
     <nav aria-label="Menu główne">
       <a href="#kalkulatory">Kalkulatory</a>
       <a href="#onas">O stronie</a>
+      <a href="#kontakt">Kontakt</a>
       <a href="#prywatnosc">Prywatność</a>
     </nav>
   </div>
@@ -435,10 +433,23 @@ footer a:hover{text-decoration:underline}
     <p class="notice">Wyniki mają charakter orientacyjny i edukacyjny. Rzeczywiste koszty zależą m.in. od warunków jazdy, cen paliw i energii, stylu prowadzenia, strat ładowania oraz stanu technicznego pojazdu. Kalkulator leasingu przedstawia uproszczony szacunek bez oprocentowania i nie jest ofertą finansową.</p>
   </section>
 
+  <!-- NOWA SEKCJA KONTAKT -->
+  <section class="info" id="kontakt">
+    <h2>Kontakt z KalkuPRO</h2>
+    <p>
+      Masz pytanie dotyczące kalkulatorów, zauważyłeś błąd
+      lub chcesz zaproponować nowe narzędzie? Napisz do nas.
+    </p>
+    <p>
+      Adres e-mail:
+      <a href="mailto:subbypl@gmail.com">subbypl@gmail.com</a>
+    </p>
+    <p>Odpowiadamy na wiadomości w miarę możliwości.</p>
+  </section>
+
   <section class="info" id="prywatnosc">
     <h2>Polityka prywatności KalkuPRO</h2>
 
-    <!-- Zmieniaj tę datę ręcznie tylko wtedy, gdy rzeczywiście aktualizujesz politykę. -->
     <p><strong>Ostatnia aktualizacja:</strong> <time datetime="2026-12-26">26 grudnia 2026 r.</time></p>
 
     <h3>1. Administrator danych</h3>
@@ -486,7 +497,11 @@ footer a:hover{text-decoration:underline}
 <footer>
   <p><strong>KalkuPRO</strong> – praktyczne kalkulatory dla kierowców</p>
   <p>© <span id="year"></span> KalkuPRO. Wszelkie prawa zastrzeżone.</p>
-  <p><a href="#prywatnosc">Polityka prywatności</a> · <a href="#onas">O stronie</a></p>
+  <p>
+    <a href="#kontakt">Kontakt</a> ·
+    <a href="#prywatnosc">Polityka prywatności</a> ·
+    <a href="#onas">O stronie</a>
+  </p>
 </footer>
 
 <script>
@@ -713,7 +728,6 @@ function resetCard(button) {
   if (result) clearResult(result);
 }
 
-/* Kopiowanie z awaryjną metodą dla przeglądarek bez Clipboard API */
 async function copyResult(button) {
   const result = button.closest(".result");
   if (!result) return;
@@ -819,3 +833,5 @@ document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
+
+
