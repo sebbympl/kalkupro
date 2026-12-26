@@ -1,188 +1,387 @@
 
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="KalkuPro – darmowe kalkulatory samochodowe. Oblicz spalanie, koszty podróży, tankowania, ładowania i leasingu.">
-<title>KalkuPro – kalkulatory samochodowe</title>
+<meta name="description" content="KalkuPro – darmowe kalkulatory samochodowe. Oblicz spalanie, koszty podróży, tankowania, ładowania, leasingu i eksploatacji auta.">
+<meta name="theme-color" content="#090d0b">
+<title>KalkuPro – darmowe kalkulatory samochodowe</title>
 
 <style>
 :root {
-  --green:#159957;
-  --green-dark:#087443;
-  --light:#eaf8f0;
-  --bg:#f5f8f6;
-  --text:#17251e;
-  --muted:#68776e;
-  --border:#e1eae4;
-  --shadow:0 8px 30px rgba(20,70,42,.07);
+  --bg:#090d0b;
+  --surface:#111a15;
+  --surface2:#17231b;
+  --green:#21c477;
+  --green2:#11965a;
+  --text:#f0f7f2;
+  --muted:#9aaba0;
+  --border:#26372c;
+  --danger:#ff7777;
+  --shadow:0 12px 35px rgba(0,0,0,.24);
 }
 * {box-sizing:border-box}
-html {scroll-behavior:smooth}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
 body {
   margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--text);
   background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
   line-height:1.6;
 }
+a {color:var(--green)}
 header {
-  background:white;
-  border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
+  background:rgba(9,13,11,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
 }
 .nav {
-  max-width:1100px;
+  max-width:1180px;
   margin:auto;
-  padding:15px 20px;
+  padding:15px 22px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:15px;
+  gap:20px;
 }
 .logo {
-  font-size:25px;
-  font-weight:800;
-  color:var(--green-dark);
+  color:var(--green);
+  font-size:26px;
+  font-weight:900;
   text-decoration:none;
+  letter-spacing:-1px;
 }
-.logo span {color:var(--text)}
-nav {display:flex;gap:20px;flex-wrap:wrap}
+.logo span {color:white}
+nav {display:flex;gap:22px;flex-wrap:wrap}
 nav a {
-  text-decoration:none;
   color:var(--muted);
+  text-decoration:none;
   font-size:14px;
   font-weight:600;
 }
 nav a:hover {color:var(--green)}
 .hero {
-  background:linear-gradient(135deg,#087443,#20ad68);
-  color:white;
-  padding:65px 20px;
+  position:relative;
+  overflow:hidden;
   text-align:center;
+  padding:78px 20px 70px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(33,196,119,.19),transparent 65%),
+    linear-gradient(180deg,#101b14,#090d0b);
+  border-bottom:1px solid var(--border);
+}
+.hero-inner {max-width:780px;margin:auto}
+.eyebrow {
+  display:inline-block;
+  color:var(--green);
+  background:rgba(33,196,119,.1);
+  border:1px solid rgba(33,196,119,.25);
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
 .hero h1 {
-  font-size:clamp(32px,5vw,48px);
-  margin:0 0 12px;
+  font-size:clamp(34px,6vw,57px);
+  line-height:1.12;
+  letter-spacing:-1.7px;
+  margin:20px 0 15px;
 }
+.hero h1 span {color:var(--green)}
 .hero p {
-  max-width:650px;
-  margin:0 auto 25px;
-  color:#e4fff0;
+  color:var(--muted);
+  max-width:620px;
+  margin:0 auto 28px;
   font-size:17px;
 }
-.hero a {
+.primary-link {
   display:inline-block;
-  background:white;
-  color:var(--green-dark);
-  padding:12px 23px;
+  background:var(--green);
+  color:#06130b;
+  padding:13px 23px;
   border-radius:9px;
-  font-weight:bold;
   text-decoration:none;
+  font-weight:800;
+  transition:.2s;
+}
+.primary-link:hover {
+  background:#48e397;
+  transform:translateY(-2px);
+}
+.features {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  margin-top:27px;
+  color:var(--muted);
+  font-size:13px;
+}
+.features span::before {
+  content:"✓";
+  color:var(--green);
+  margin-right:6px;
+  font-weight:bold;
 }
 .container {
-  width:min(1100px,calc(100% - 32px));
-  margin:35px auto;
+  width:min(1180px,calc(100% - 36px));
+  margin:45px auto;
 }
-.section-heading {margin-bottom:20px}
-.section-heading h2 {margin:0;font-size:27px}
-.section-heading p {margin:5px 0;color:var(--muted)}
+.section-heading {margin-bottom:23px}
+.section-heading h2 {
+  font-size:28px;
+  margin:0;
+  letter-spacing:-.5px;
+}
+.section-heading p {color:var(--muted);margin:5px 0}
+.search-wrap {
+  margin:22px 0 16px;
+  position:relative;
+}
+.search-wrap input {
+  width:100%;
+  padding:15px 17px 15px 46px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:11px;
+  font-size:16px;
+}
+.search-wrap input:focus {
+  outline:2px solid rgba(33,196,119,.35);
+  border-color:var(--green);
+}
+.search-icon {
+  position:absolute;
+  left:16px;
+  top:12px;
+  font-size:20px;
+  color:var(--muted);
+}
+.categories {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:25px;
+}
+.category {
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--muted);
+  border-radius:30px;
+  padding:8px 14px;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.category:hover,.category.active {
+  background:rgba(33,196,119,.12);
+  border-color:var(--green);
+  color:var(--green);
+}
 .grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:20px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
+  gap:19px;
 }
 .card {
-  background:white;
+  background:linear-gradient(145deg,#141e17,#101712);
   border:1px solid var(--border);
   border-radius:15px;
   padding:23px;
   box-shadow:var(--shadow);
+  transition:transform .2s,border-color .2s;
+  min-width:0;
 }
-.card h3 {margin:0 0 5px;font-size:20px}
-.card .desc {color:var(--muted);font-size:14px;margin:0 0 20px}
+.card:hover {
+  transform:translateY(-3px);
+  border-color:#3a6248;
+}
+.card-top {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:5px;
+}
+.card-icon {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:rgba(33,196,119,.1);
+  border:1px solid rgba(33,196,119,.17);
+  border-radius:11px;
+  font-size:22px;
+}
+.card h3 {font-size:19px;margin:0}
+.desc {
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0 19px;
+  min-height:40px;
+}
 .field {margin:13px 0}
 label {
   display:block;
-  font-size:14px;
+  color:#d5e2d9;
+  font-size:13px;
   font-weight:600;
   margin-bottom:6px;
 }
 input {
   display:block;
   width:100%;
-  border:1px solid #d5e1d9;
+  min-width:0;
+  background:#0b120e;
+  color:var(--text);
+  border:1px solid #304136;
   border-radius:8px;
   padding:12px;
   font-size:16px;
-  background:white;
-  color:var(--text);
   outline:none;
 }
 input:focus {
   border-color:var(--green);
-  box-shadow:0 0 0 3px rgba(21,153,87,.12);
+  box-shadow:0 0 0 3px rgba(33,196,119,.1);
+}
+input::placeholder {color:#68786d}
+.actions {
+  display:flex;
+  gap:9px;
+  margin-top:17px;
 }
 button {
-  width:100%;
-  padding:12px;
-  margin-top:10px;
   border:0;
   border-radius:8px;
-  color:white;
-  background:var(--green);
-  font-size:15px;
+  padding:12px 14px;
+  font-size:14px;
   font-weight:bold;
   cursor:pointer;
+  transition:.2s;
 }
-button:hover {background:var(--green-dark)}
+.calculate {
+  flex:1;
+  background:var(--green);
+  color:#06130b;
+}
+.calculate:hover {background:#48e397}
+.reset {
+  background:#26352b;
+  color:#c6d5ca;
+}
+.reset:hover {background:#354a3b}
 .result {
   display:none;
   margin-top:17px;
   padding:15px;
-  background:var(--light);
-  border:1px solid #ccebd8;
-  border-radius:9px;
+  background:rgba(33,196,119,.08);
+  border:1px solid rgba(33,196,119,.25);
+  border-radius:10px;
 }
 .result.show {display:block}
+.result-title {
+  color:var(--muted);
+  font-size:12px;
+}
 .result strong {
   display:block;
-  font-size:23px;
-  color:var(--green-dark);
-  margin-top:3px;
+  font-size:25px;
+  color:var(--green);
+  margin:3px 0;
+  overflow-wrap:anywhere;
 }
-.result small {color:var(--muted)}
+.result small {
+  display:block;
+  color:#b0c1b5;
+  margin-top:5px;
+}
+.copy {
+  width:auto;
+  margin-top:10px;
+  padding:7px 11px;
+  background:#263b2d;
+  color:#d9f6e3;
+  font-size:12px;
+}
+.copy:hover {background:#34553e}
+.result.error {
+  background:rgba(255,119,119,.08);
+  border-color:rgba(255,119,119,.3);
+  color:var(--danger);
+}
+.result.error strong {color:var(--danger);font-size:14px}
+.empty {
+  display:none;
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  border:1px dashed var(--border);
+  border-radius:12px;
+}
 .info {
-  padding:25px;
-  background:white;
+  padding:27px;
+  background:var(--surface);
   border:1px solid var(--border);
-  border-radius:13px;
+  border-radius:14px;
   margin-top:25px;
-  box-shadow:var(--shadow);
 }
 .info h2 {margin-top:0}
-.info h3 {margin-top:23px}
+.info h3 {margin-top:24px;color:#e4f2e8}
 .info p,.info li {color:var(--muted)}
+.info li {margin:6px 0}
 .info ul {padding-left:22px}
+.notice {
+  border-left:3px solid var(--green);
+  padding:12px 15px;
+  background:rgba(33,196,119,.07);
+  color:#b9cbbf;
+  border-radius:0 8px 8px 0;
+}
+.ad-space {
+  display:none;
+  min-height:90px;
+  border:1px dashed #344439;
+  border-radius:10px;
+  margin:25px 0;
+  color:#65756a;
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+}
 footer {
-  background:#14241b;
-  color:#d5e5da;
+  margin-top:55px;
+  background:#060907;
+  border-top:1px solid var(--border);
   padding:30px 20px;
   text-align:center;
-  margin-top:50px;
+  color:var(--muted);
+  font-size:13px;
 }
-footer a {color:#9ee5bb}
+footer strong {color:var(--green)}
 footer p {margin:5px}
-@media(max-width:600px) {
-  .nav {align-items:flex-start;flex-direction:column}
-  nav {gap:13px}
-  .hero {padding:45px 18px}
+footer a {color:var(--green);text-decoration:none}
+footer a:hover {text-decoration:underline}
+@media(max-width:650px) {
+  .nav {flex-direction:column;align-items:flex-start;padding:12px 17px}
+  nav {gap:14px}
+  nav a {font-size:13px}
+  .hero {padding:55px 18px}
+  .hero p {font-size:15px}
+  .container {width:calc(100% - 26px);margin:30px auto}
   .card {padding:18px}
-  .info {padding:18px}
+  .info {padding:20px}
+  .section-heading h2 {font-size:24px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  * {transition:none!important}
 }
 </style>
 </head>
@@ -195,352 +394,577 @@ footer p {margin:5px}
     <nav>
       <a href="#kalkulatory">Kalkulatory</a>
       <a href="#onas">O stronie</a>
-      <a href="#prywatnosc">Polityka prywatności</a>
+      <a href="#prywatnosc">Prywatność</a>
     </nav>
   </div>
 </header>
 
 <section class="hero">
-  <h1>Oblicz koszty jazdy z KalkuPro</h1>
-  <p>Praktyczne, darmowe kalkulatory samochodowe. Sprawdź spalanie, koszty podróży, tankowania, ładowania samochodu elektrycznego i leasingu.</p>
-  <a href="#kalkulatory">Przejdź do kalkulatorów ↓</a>
+  <div class="hero-inner">
+    <span class="eyebrow">Darmowe narzędzia dla kierowców</span>
+    <h1>Twoje auto.<br><span>Twoje koszty.</span> Pełna kontrola.</h1>
+    <p>Oblicz spalanie, koszt podróży, tankowania i ładowania. Korzystaj z praktycznych kalkulatorów samochodowych całkowicie za darmo.</p>
+    <a class="primary-link" href="#kalkulatory">Otwórz kalkulatory ↓</a>
+    <div class="features">
+      <span>Bezpłatne</span>
+      <span>Bez rejestracji</span>
+      <span>Szybkie obliczenia</span>
+    </div>
+  </div>
 </section>
 
 <main class="container" id="kalkulatory">
 
-<div class="section-heading">
-  <h2>Kalkulatory samochodowe</h2>
-  <p>Wpisz swoje dane i kliknij przycisk obliczania.</p>
-</div>
+  <div class="section-heading">
+    <h2>Kalkulatory samochodowe</h2>
+    <p>Wybierz narzędzie, wpisz dane i sprawdź wynik.</p>
+  </div>
 
-<div class="grid">
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="search" type="search" placeholder="Szukaj kalkulatora, np. spalanie, paliwo, leasing..." aria-label="Szukaj kalkulatora">
+  </div>
 
-<section class="card">
-<h3>⛽ Kalkulator spalania</h3>
-<p class="desc">Sprawdź średnie spalanie swojego samochodu.</p>
-<div class="field">
-<label for="fuelLitres">Zużyte paliwo (litry)</label>
-<input id="fuelLitres" type="number" min="0.01" step="0.01" placeholder="np. 40">
-</div>
-<div class="field">
-<label for="fuelKm">Przejechany dystans (km)</label>
-<input id="fuelKm" type="number" min="0.01" step="0.01" placeholder="np. 600">
-</div>
-<button onclick="calculateConsumption()">Oblicz spalanie</button>
-<div class="result" id="fuelResult" aria-live="polite"></div>
-</section>
+  <div class="categories">
+    <button class="category active" data-category="all">Wszystkie</button>
+    <button class="category" data-category="fuel">⛽ Paliwo</button>
+    <button class="category" data-category="ev">🔋 Elektryczne</button>
+    <button class="category" data-category="cost">💰 Koszty</button>
+    <button class="category" data-category="other">🚘 Pozostałe</button>
+  </div>
 
-<section class="card">
-<h3>🛣️ Koszt podróży</h3>
-<p class="desc">Oblicz, ile będzie kosztować przejazd.</p>
-<div class="field">
-<label for="tripKm">Dystans (km)</label>
-<input id="tripKm" type="number" min="0.01" step="0.01" placeholder="np. 350">
-</div>
-<div class="field">
-<label for="tripFuel">Spalanie (l/100 km)</label>
-<input id="tripFuel" type="number" min="0" step="0.1" placeholder="np. 7">
-</div>
-<div class="field">
-<label for="tripPrice">Cena paliwa (zł/l)</label>
-<input id="tripPrice" type="number" min="0" step="0.01" placeholder="np. 6.50">
-</div>
-<button onclick="calculateTrip()">Oblicz koszt podróży</button>
-<div class="result" id="tripResult" aria-live="polite"></div>
-</section>
+  <div class="grid" id="calculatorGrid">
 
-<section class="card">
-<h3>🚘 Tankowanie do pełna</h3>
-<p class="desc">Sprawdź koszt zatankowania samochodu.</p>
-<div class="field">
-<label for="tankCapacity">Pojemność baku (l)</label>
-<input id="tankCapacity" type="number" min="0.01" step="0.1" placeholder="np. 50">
-</div>
-<div class="field">
-<label for="tankCurrent">Aktualna ilość paliwa (l)</label>
-<input id="tankCurrent" type="number" min="0" step="0.1" placeholder="np. 10">
-</div>
-<div class="field">
-<label for="tankPrice">Cena paliwa (zł/l)</label>
-<input id="tankPrice" type="number" min="0" step="0.01" placeholder="np. 6.50">
-</div>
-<button onclick="calculateTank()">Oblicz tankowanie</button>
-<div class="result" id="tankResult" aria-live="polite"></div>
-</section>
+    <!-- 1. SPALANIE -->
+    <section class="card" data-category="fuel" data-search="spalanie paliwo zużycie średnie litry">
+      <div class="card-top">
+        <div class="card-icon">⛽</div>
+        <h3>Kalkulator spalania</h3>
+      </div>
+      <p class="desc">Sprawdź średnie zużycie paliwa na 100 kilometrów.</p>
+      <div class="field">
+        <label for="fuelLitres">Zużyte paliwo (litry)</label>
+        <input id="fuelLitres" type="number" min="0.01" step="0.01" placeholder="np. 40">
+      </div>
+      <div class="field">
+        <label for="fuelKm">Przejechany dystans (km)</label>
+        <input id="fuelKm" type="number" min="0.01" step="0.01" placeholder="np. 600">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateConsumption()">Oblicz spalanie</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="fuelResult" aria-live="polite"></div>
+    </section>
 
-<section class="card">
-<h3>🔋 Ładowanie samochodu EV</h3>
-<p class="desc">Oblicz orientacyjny koszt ładowania elektryka.</p>
-<div class="field">
-<label for="evKwh">Ilość energii (kWh)</label>
-<input id="evKwh" type="number" min="0" step="0.1" placeholder="np. 50">
-</div>
-<div class="field">
-<label for="evPrice">Cena energii (zł/kWh)</label>
-<input id="evPrice" type="number" min="0" step="0.01" placeholder="np. 1.20">
-</div>
-<button onclick="calculateEV()">Oblicz koszt ładowania</button>
-<div class="result" id="evResult" aria-live="polite"></div>
-</section>
+    <!-- 2. KOSZT PODRÓŻY -->
+    <section class="card" data-category="fuel" data-search="koszt podróży trasy paliwo cena benzyna diesel">
+      <div class="card-top">
+        <div class="card-icon">🛣️</div>
+        <h3>Koszt podróży</h3>
+      </div>
+      <p class="desc">Oblicz koszt paliwa na wybranej trasie.</p>
+      <div class="field">
+        <label for="tripKm">Dystans (km)</label>
+        <input id="tripKm" type="number" min="0.01" step="0.1" placeholder="np. 350">
+      </div>
+      <div class="field">
+        <label for="tripFuel">Spalanie (l/100 km)</label>
+        <input id="tripFuel" type="number" min="0" step="0.1" placeholder="np. 7">
+      </div>
+      <div class="field">
+        <label for="tripPrice">Cena paliwa (zł/l)</label>
+        <input id="tripPrice" type="number" min="0" step="0.01" placeholder="np. 6.50">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateTrip()">Oblicz koszt</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="tripResult" aria-live="polite"></div>
+    </section>
 
-<section class="card">
-<h3>📄 Rata leasingu</h3>
-<p class="desc">Uproszczone oszacowanie miesięcznej raty.</p>
-<div class="field">
-<label for="leaseValue">Wartość samochodu (zł)</label>
-<input id="leaseValue" type="number" min="1" step="100" placeholder="np. 100000">
-</div>
-<div class="field">
-<label for="leaseInitial">Wpłata początkowa (%)</label>
-<input id="leaseInitial" type="number" min="0" max="99.99" step="0.1" placeholder="np. 10">
-</div>
-<div class="field">
-<label for="leaseBuyout">Wykup końcowy (%)</label>
-<input id="leaseBuyout" type="number" min="0" max="99.99" step="0.1" placeholder="np. 20">
-</div>
-<div class="field">
-<label for="leaseMonths">Okres leasingu (miesiące)</label>
-<input id="leaseMonths" type="number" min="1" step="1" placeholder="np. 48">
-</div>
-<button onclick="calculateLease()">Oblicz ratę</button>
-<div class="result" id="leaseResult" aria-live="polite"></div>
-<small>Wynik jest uproszczonym szacunkiem bez odsetek, prowizji, podatków i dodatkowych opłat.</small>
-</section>
+    <!-- 3. TANKOWANIE -->
+    <section class="card" data-category="fuel" data-search="tankowanie bak pełny paliwo litry">
+      <div class="card-top">
+        <div class="card-icon">🚘</div>
+        <h3>Tankowanie do pełna</h3>
+      </div>
+      <p class="desc">Sprawdź, ile zapłacisz za zatankowanie baku.</p>
+      <div class="field">
+        <label for="tankCapacity">Pojemność baku (l)</label>
+        <input id="tankCapacity" type="number" min="0.01" step="0.1" placeholder="np. 50">
+      </div>
+      <div class="field">
+        <label for="tankCurrent">Aktualna ilość paliwa (l)</label>
+        <input id="tankCurrent" type="number" min="0" step="0.1" placeholder="np. 10">
+      </div>
+      <div class="field">
+        <label for="tankPrice">Cena paliwa (zł/l)</label>
+        <input id="tankPrice" type="number" min="0" step="0.01" placeholder="np. 6.50">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateTank()">Oblicz tankowanie</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="tankResult" aria-live="polite"></div>
+    </section>
 
-<section class="card">
-<h3>⏱️ Czas podróży</h3>
-<p class="desc">Oblicz czas przejazdu na podstawie dystansu i prędkości.</p>
-<div class="field">
-<label for="timeKm">Dystans (km)</label>
-<input id="timeKm" type="number" min="0.01" step="0.1" placeholder="np. 300">
-</div>
-<div class="field">
-<label for="timeSpeed">Średnia prędkość (km/h)</label>
-<input id="timeSpeed" type="number" min="0.01" step="0.1" placeholder="np. 90">
-</div>
-<button onclick="calculateTime()">Oblicz czas podróży</button>
-<div class="result" id="timeResult" aria-live="polite"></div>
-</section>
+    <!-- 4. ŁADOWANIE EV -->
+    <section class="card" data-category="ev" data-search="samochód elektryczny ładowanie energia prąd kwh">
+      <div class="card-top">
+        <div class="card-icon">🔋</div>
+        <h3>Ładowanie samochodu EV</h3>
+      </div>
+      <p class="desc">Oblicz koszt energii potrzebnej do ładowania auta.</p>
+      <div class="field">
+        <label for="evKwh">Ilość energii (kWh)</label>
+        <input id="evKwh" type="number" min="0" step="0.1" placeholder="np. 50">
+      </div>
+      <div class="field">
+        <label for="evPrice">Cena energii (zł/kWh)</label>
+        <input id="evPrice" type="number" min="0" step="0.01" placeholder="np. 1.20">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateEV()">Oblicz ładowanie</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="evResult" aria-live="polite"></div>
+    </section>
 
-</div>
+    <!-- 5. LEASING -->
+    <section class="card" data-category="cost" data-search="leasing rata samochód finansowanie wykup">
+      <div class="card-top">
+        <div class="card-icon">📄</div>
+        <h3>Kalkulator leasingu</h3>
+      </div>
+      <p class="desc">Oszacuj uproszczoną miesięczną ratę leasingową.</p>
+      <div class="field">
+        <label for="leaseValue">Wartość samochodu (zł)</label>
+        <input id="leaseValue" type="number" min="1" step="100" placeholder="np. 100000">
+      </div>
+      <div class="field">
+        <label for="leaseInitial">Wpłata początkowa (%)</label>
+        <input id="leaseInitial" type="number" min="0" max="100" step="0.1" placeholder="np. 10">
+      </div>
+      <div class="field">
+        <label for="leaseBuyout">Wykup końcowy (%)</label>
+        <input id="leaseBuyout" type="number" min="0" max="100" step="0.1" placeholder="np. 20">
+      </div>
+      <div class="field">
+        <label for="leaseMonths">Okres leasingu (miesiące)</label>
+        <input id="leaseMonths" type="number" min="1" step="1" placeholder="np. 48">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateLease()">Oblicz ratę</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="leaseResult" aria-live="polite"></div>
+      <small style="color:var(--muted);display:block;margin-top:12px">Model uproszczony. Nie uwzględnia odsetek, prowizji, podatków ani dodatkowych opłat.</small>
+    </section>
 
-<section class="info" id="onas">
-<h2>O KalkuPro</h2>
-<p>KalkuPro to prosta strona z darmowymi kalkulatorami dla kierowców. Dzięki niej możesz szybko oszacować spalanie samochodu, koszty podróży, tankowania, ładowania pojazdu elektrycznego, ratę leasingu oraz czas przejazdu.</p>
-<p>Kalkulatory działają bezpośrednio w przeglądarce. Dane wpisywane do formularzy nie są wysyłane na serwer przez samą funkcjonalność kalkulatorów.</p>
-<h3>Informacja o wynikach</h3>
-<p>Wyniki mają charakter orientacyjny i zależą od poprawności wprowadzonych danych. Rzeczywiste koszty mogą się różnić.</p>
-</section>
+    <!-- 6. CZAS PODRÓŻY -->
+    <section class="card" data-category="other" data-search="czas podróży przejazd prędkość godziny">
+      <div class="card-top">
+        <div class="card-icon">⏱️</div>
+        <h3>Czas podróży</h3>
+      </div>
+      <p class="desc">Oblicz przybliżony czas jazdy na podstawie dystansu i prędkości.</p>
+      <div class="field">
+        <label for="timeKm">Dystans (km)</label>
+        <input id="timeKm" type="number" min="0.01" step="0.1" placeholder="np. 300">
+      </div>
+      <div class="field">
+        <label for="timeSpeed">Średnia prędkość (km/h)</label>
+        <input id="timeSpeed" type="number" min="0.01" step="0.1" placeholder="np. 90">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateTime()">Oblicz czas</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="timeResult" aria-live="polite"></div>
+    </section>
 
-<section class="info" id="prywatnosc">
-<h2>Polityka prywatności KalkuPro</h2>
+    <!-- 7. KOSZT 100 KM -->
+    <section class="card" data-category="cost" data-search="koszt 100 km jazdy paliwo kilometr">
+      <div class="card-top">
+        <div class="card-icon">💰</div>
+        <h3>Koszt przejazdu 100 km</h3>
+      </div>
+      <p class="desc">Sprawdź, ile kosztuje przejechanie 100 kilometrów.</p>
+      <div class="field">
+        <label for="hundredFuel">Spalanie (l/100 km)</label>
+        <input id="hundredFuel" type="number" min="0" step="0.1" placeholder="np. 7.5">
+      </div>
+      <div class="field">
+        <label for="hundredPrice">Cena paliwa (zł/l)</label>
+        <input id="hundredPrice" type="number" min="0" step="0.01" placeholder="np. 6.50">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateHundred()">Oblicz koszt</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="hundredResult" aria-live="polite"></div>
+    </section>
 
-<p><strong>Ostatnia aktualizacja:</strong> 25 grudnia 2026 r.</p>
+    <!-- 8. ROCZNE KOSZTY -->
+    <section class="card" data-category="cost" data-search="roczne koszty samochodu paliwo miesiąc rok eksploatacja">
+      <div class="card-top">
+        <div class="card-icon">📅</div>
+        <h3>Roczny koszt paliwa</h3>
+      </div>
+      <p class="desc">Oszacuj, ile wydasz na paliwo w ciągu roku.</p>
+      <div class="field">
+        <label for="annualKm">Miesięczny przebieg (km)</label>
+        <input id="annualKm" type="number" min="0" step="1" placeholder="np. 1500">
+      </div>
+      <div class="field">
+        <label for="annualFuel">Spalanie (l/100 km)</label>
+        <input id="annualFuel" type="number" min="0" step="0.1" placeholder="np. 7">
+      </div>
+      <div class="field">
+        <label for="annualPrice">Cena paliwa (zł/l)</label>
+        <input id="annualPrice" type="number" min="0" step="0.01" placeholder="np. 6.50">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateAnnual()">Oblicz koszty</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="annualResult" aria-live="polite"></div>
+    </section>
 
-<h3>1. Administrator danych</h3>
-<p>Administratorem strony KalkuPro jest KalkuPRO, kontakt: subbypl@gmail.com.</p>
+    <!-- 9. PORÓWNANIE PALIWO VS EV -->
+    <section class="card" data-category="ev" data-search="porównanie elektryk benzyna diesel paliwo prąd samochód">
+      <div class="card-top">
+        <div class="card-icon">⚡</div>
+        <h3>Paliwo czy prąd?</h3>
+      </div>
+      <p class="desc">Porównaj koszt przejechania 100 km autem spalinowym i elektrycznym.</p>
+      <div class="field">
+        <label for="compareFuel">Spalanie auta (l/100 km)</label>
+        <input id="compareFuel" type="number" min="0" step="0.1" placeholder="np. 7">
+      </div>
+      <div class="field">
+        <label for="compareFuelPrice">Cena paliwa (zł/l)</label>
+        <input id="compareFuelPrice" type="number" min="0" step="0.01" placeholder="np. 6.50">
+      </div>
+      <div class="field">
+        <label for="compareKwh">Zużycie energii EV (kWh/100 km)</label>
+        <input id="compareKwh" type="number" min="0" step="0.1" placeholder="np. 18">
+      </div>
+      <div class="field">
+        <label for="compareElectricPrice">Cena energii (zł/kWh)</label>
+        <input id="compareElectricPrice" type="number" min="0" step="0.01" placeholder="np. 1.20">
+      </div>
+      <div class="actions">
+        <button class="calculate" onclick="calculateCompare()">Porównaj koszty</button>
+        <button class="reset" onclick="resetCard(this)">Wyczyść</button>
+      </div>
+      <div class="result" id="compareResult" aria-live="polite"></div>
+    </section>
 
-<h3>2. Jakie dane przetwarzamy?</h3>
-<p>Kalkulatory dostępne na stronie wykonują obliczenia bezpośrednio w przeglądarce użytkownika. Wprowadzone wartości, takie jak dystans, spalanie czy cena paliwa, nie są przez same kalkulatory wysyłane do administratora strony.</p>
-<p>Podczas korzystania ze strony dostawca hostingu może przetwarzać dane techniczne, takie jak adres IP, data i godzina połączenia, informacje o przeglądarce oraz dane zapisane w logach serwera. Zakres tych danych zależy od dostawcy hostingu.</p>
+  </div>
 
-<h3>3. Cel przetwarzania danych</h3>
-<p>Dane techniczne mogą być przetwarzane w celu zapewnienia prawidłowego działania strony, bezpieczeństwa, wykrywania błędów oraz ochrony przed nieuprawnionym dostępem.</p>
+  <div class="empty" id="emptySearch">Nie znaleziono kalkulatora. Spróbuj wpisać inną nazwę.</div>
 
-<h3>4. Podstawa prawna przetwarzania</h3>
-<p>Jeżeli administrator przetwarza dane osobowe, podstawą prawną może być jego prawnie uzasadniony interes, polegający na zapewnieniu działania, bezpieczeństwa i utrzymania strony, zgodnie z art. 6 ust. 1 lit. f RODO. W innych przypadkach podstawę prawną należy określić odpowiednio do konkretnego celu przetwarzania.</p>
+  <!-- Miejsce na przyszłą reklamę po skonfigurowaniu AdSense -->
+  <div class="ad-space" aria-hidden="true">Miejsce na reklamę</div>
 
-<h3>5. Pliki cookies</h3>
-<p>Sama strona KalkuPro nie wykorzystuje celowo własnych plików cookies do śledzenia użytkowników ani profilowania reklamowego. Dostawca hostingu lub zewnętrzne usługi mogą jednak stosować własne technologie, zgodnie ze swoimi zasadami.</p>
-<p>Jeżeli zostaną dodane cookies analityczne, reklamowe lub inne technologie wymagające zgody, użytkownik zostanie odpowiednio poinformowany, a zgoda będzie zbierana tam, gdzie jest wymagana.</p>
+  <section class="info" id="onas">
+    <h2>O KalkuPro</h2>
+    <p>KalkuPro to darmowy zestaw praktycznych kalkulatorów samochodowych. Możesz obliczyć spalanie, koszt podróży, tankowania, ładowania samochodu elektrycznego, orientacyjną ratę leasingu oraz roczne wydatki na paliwo.</p>
+    <p>Narzędzia działają bezpośrednio w przeglądarce. Dane wpisywane do kalkulatorów nie są przez same kalkulatory wysyłane do administratora.</p>
 
-<h3>6. Reklamy i usługi zewnętrzne</h3>
-<p>Jeżeli na stronie zostaną uruchomione reklamy, statystyki odwiedzin, formularze lub inne usługi zewnętrzne, informacje o tych usługach, ich dostawcach, wykorzystywanych danych i plikach cookies zostaną uzupełnione w niniejszej polityce.</p>
-<p>Usługi zewnętrzne mogą przetwarzać dane zgodnie z własnymi politykami prywatności. Przed ich uruchomieniem administrator powinien sprawdzić warunki korzystania z tych usług i obowiązki informacyjne.</p>
+    <h3>Jak korzystać z kalkulatorów?</h3>
+    <ul>
+      <li>Wybierz odpowiedni kalkulator.</li>
+      <li>Wpisz wartości w wymagane pola.</li>
+      <li>Kliknij przycisk obliczania.</li>
+      <li>Odczytaj wynik lub skopiuj go przyciskiem.</li>
+    </ul>
 
-<h3>7. Odbiorcy danych</h3>
-<p>Dane techniczne mogą być udostępniane dostawcy hostingu oraz podmiotom świadczącym usługi techniczne, jeżeli jest to niezbędne do utrzymania i zabezpieczenia strony. Dane nie są sprzedawane innym podmiotom.</p>
+    <h3>Ważna informacja</h3>
+    <p class="notice">Wyniki kalkulatorów mają charakter orientacyjny i edukacyjny. Rzeczywiste koszty eksploatacji zależą od wielu czynników, m.in. warunków jazdy, cen paliw i energii, stylu prowadzenia oraz stanu technicznego pojazdu.</p>
+  </section>
 
-<h3>8. Okres przechowywania danych</h3>
-<p>Dane techniczne są przechowywane przez okres niezbędny do realizacji celów, dla których zostały zebrane, z uwzględnieniem zasad przechowywania danych stosowanych przez dostawcę hostingu oraz obowiązujących przepisów prawa.</p>
+  <section class="info" id="prywatnosc">
+    <h2>Polityka prywatności KalkuPro</h2>
+    <p><strong>Ostatnia aktualizacja:</strong> 26 grudnia 2026 r.</p>
 
-<h3>9. Prawa użytkownika</h3>
-<p>Osobom, których dane osobowe są przetwarzane, przysługują prawa wynikające z RODO, w szczególności:</p>
-<ul>
-<li>prawo dostępu do danych,</li>
-<li>prawo do sprostowania danych,</li>
-<li>prawo do usunięcia danych, gdy istnieją ku temu podstawy,</li>
-<li>prawo do ograniczenia przetwarzania,</li>
-<li>prawo do przenoszenia danych, gdy ma zastosowanie,</li>
-<li>prawo do wniesienia sprzeciwu, gdy ma zastosowanie,</li>
-<li>prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych.</li>
-</ul>
+    <h3>1. Administrator</h3>
+    <p>Administratorem strony KalkuPro jest [UZUPEŁNIJ IMIĘ I NAZWISKO LUB WŁAŚCIWĄ NAZWĘ]. Kontakt: subbypl@gmail.com.</p>
 
-<h3>10. Bezpieczeństwo</h3>
-<p>Administrator podejmuje odpowiednie działania w celu ochrony informacji związanych z korzystaniem ze strony przed dostępem osób nieuprawnionych, utratą lub nieuprawnioną zmianą.</p>
+    <h3>2. Dane wprowadzane do kalkulatorów</h3>
+    <p>Obliczenia wykonywane są lokalnie w przeglądarce. Wartości wpisywane do kalkulatorów nie są przez ich funkcjonalność przesyłane do administratora.</p>
 
-<h3>11. Zmiany polityki prywatności</h3>
-<p>Polityka prywatności może być aktualizowana w przypadku zmian w funkcjonowaniu strony, sposobie przetwarzania danych lub korzystaniu z nowych usług.</p>
+    <h3>3. Dane techniczne</h3>
+    <p>Dostawca hostingu może przetwarzać dane techniczne, takie jak adres IP, data i godzina połączenia, informacje o przeglądarce oraz dane w logach technicznych. Zakres przetwarzania zależy od dostawcy hostingu.</p>
 
-<h3>12. Kontakt</h3>
-<p>W sprawach związanych z prywatnością i ochroną danych można skontaktować się z administratorem pod adresem: <strong>subbypl@gmail.com</strong>.</p>
-</section>
+    <h3>4. Cel i podstawa przetwarzania</h3>
+    <p>Dane techniczne mogą być wykorzystywane do zapewnienia prawidłowego działania strony, bezpieczeństwa i diagnozowania błędów. W zależności od konkretnego celu podstawą prawną może być prawnie uzasadniony interes administratora, zgodnie z art. 6 ust. 1 lit. f RODO.</p>
+
+    <h3>5. Cookies</h3>
+    <p>Strona w obecnej wersji nie została celowo wyposażona w mechanizmy śledzenia ani profilowania użytkowników. Dostawca hostingu lub usługi zewnętrzne mogą jednak stosować własne technologie. Przed dodaniem analityki lub reklam należy zaktualizować tę politykę i wdrożyć wymagane mechanizmy zgód.</p>
+
+    <h3>6. Reklamy i usługi zewnętrzne</h3>
+    <p>Jeśli zostaną uruchomione reklamy, statystyki odwiedzin lub inne usługi zewnętrzne, polityka zostanie uzupełniona o informacje dotyczące dostawców, celów przetwarzania i wykorzystywanych technologii.</p>
+
+    <h3>7. Odbiorcy danych</h3>
+    <p>Dane techniczne mogą być przetwarzane przez dostawcę hostingu oraz podmioty świadczące niezbędne usługi techniczne.</p>
+
+    <h3>8. Okres przechowywania</h3>
+    <p>Dane są przechowywane przez okres niezbędny do realizacji celów, z uwzględnieniem zasad stosowanych przez dostawcę hostingu i obowiązujących przepisów.</p>
+
+    <h3>9. Prawa użytkownika</h3>
+    <p>W zakresie, w jakim przetwarzane są dane osobowe, użytkownikowi przysługują prawa wynikające z RODO, w tym prawo dostępu, sprostowania, usunięcia danych, ograniczenia przetwarzania, sprzeciwu oraz wniesienia skargi do Prezesa UODO.</p>
+
+    <h3>10. Bezpieczeństwo</h3>
+    <p>Administrator podejmuje odpowiednie działania w celu ochrony informacji związanych z korzystaniem ze strony.</p>
+
+    <h3>11. Zmiany polityki</h3>
+    <p>Polityka może być aktualizowana w przypadku zmian funkcjonalności strony lub sposobu przetwarzania danych.</p>
+
+    <h3>12. Kontakt</h3>
+    <p>W sprawach dotyczących prywatności można skontaktować się pod adresem: <strong>subbypl@gmail.com</strong>.</p>
+  </section>
 
 </main>
 
 <footer>
-<p><strong>KalkuPro</strong> – praktyczne kalkulatory dla kierowców</p>
-<p>© <span id="year"></span> KalkuPro. Wszelkie prawa zastrzeżone.</p>
-<p><a href="#prywatnosc">Polityka prywatności</a></p>
+  <p><strong>KalkuPro</strong> – praktyczne kalkulatory dla kierowców</p>
+  <p>© <span id="year"></span> KalkuPro. Wszelkie prawa zastrzeżone.</p>
+  <p><a href="#prywatnosc">Polityka prywatności</a> · <a href="#onas">O stronie</a></p>
 </footer>
 
 <script>
 "use strict";
 
-const money = value =>
-  new Intl.NumberFormat("pl-PL", {
-    style:"currency",
-    currency:"PLN"
-  }).format(value);
+const money = value => new Intl.NumberFormat("pl-PL", {
+  style:"currency",
+  currency:"PLN"
+}).format(value);
 
-const number = value =>
-  new Intl.NumberFormat("pl-PL", {
-    maximumFractionDigits:2
-  }).format(value);
+const number = value => new Intl.NumberFormat("pl-PL", {
+  maximumFractionDigits:2
+}).format(value);
 
 function getNumber(id) {
   const element = document.getElementById(id);
+  if (!element || element.value.trim() === "") return null;
   const value = Number(element.value);
-  if (element.value.trim() === "" || !Number.isFinite(value)) return null;
-  return value;
+  return Number.isFinite(value) ? value : null;
 }
 
-function showResult(id, html) {
+function showResult(id, title, value, details = "") {
   const element = document.getElementById(id);
-  element.innerHTML = html;
+  element.classList.remove("error");
+  element.innerHTML = `
+    <div class="result-title">${title}</div>
+    <strong>${value}</strong>
+    ${details ? `<small>${details}</small>` : ""}
+    <button class="copy" type="button" onclick="copyResult(this)">📋 Kopiuj wynik</button>
+  `;
   element.classList.add("show");
 }
 
 function error(id, message) {
-  showResult(id, "<span>" + message + "</span>");
+  const element = document.getElementById(id);
+  element.innerHTML = `<strong>${message}</strong>`;
+  element.classList.add("show","error");
+}
+
+function valid(id, values, conditions) {
+  const data = values.map(getNumber);
+  if (data.some(v => v === null)) {
+    error(id,"Uzupełnij wszystkie pola prawidłowymi liczbami.");
+    return null;
+  }
+  if (!conditions(data)) {
+    error(id,"Sprawdź wpisane wartości. Niektóre dane są nieprawidłowe.");
+    return null;
+  }
+  return data;
 }
 
 function calculateConsumption() {
-  const litres = getNumber("fuelLitres");
-  const km = getNumber("fuelKm");
-
-  if (litres === null || km === null || litres <= 0 || km <= 0) {
-    return error("fuelResult","Wpisz prawidłową ilość paliwa i dystans większy od zera.");
-  }
-
-  const result = litres / km * 100;
-  showResult("fuelResult",
-    "Średnie spalanie<strong>" + number(result) + " l/100 km</strong>");
+  const v = valid("fuelResult",["fuelLitres","fuelKm"],a => a[0] > 0 && a[1] > 0);
+  if (!v) return;
+  const result = v[0] / v[1] * 100;
+  showResult("fuelResult","Średnie spalanie",number(result)+" l/100 km");
 }
 
 function calculateTrip() {
-  const km = getNumber("tripKm");
-  const fuel = getNumber("tripFuel");
-  const price = getNumber("tripPrice");
-
-  if (km === null || fuel === null || price === null ||
-      km <= 0 || fuel < 0 || price < 0) {
-    return error("tripResult","Sprawdź wpisane wartości. Dystans musi być większy od zera.");
-  }
-
-  const litres = km * fuel / 100;
-  const cost = litres * price;
-
-  showResult("tripResult",
-    "Szacunkowy koszt podróży<strong>" + money(cost) + "</strong>" +
-    "<small>Zużycie paliwa: " + number(litres) + " l</small>");
+  const v = valid("tripResult",["tripKm","tripFuel","tripPrice"],a =>
+    a[0] > 0 && a[1] >= 0 && a[2] >= 0);
+  if (!v) return;
+  const litres = v[0] * v[1] / 100;
+  const cost = litres * v[2];
+  showResult("tripResult","Szacunkowy koszt podróży",money(cost),
+    "Zużycie paliwa: "+number(litres)+" l");
 }
 
 function calculateTank() {
-  const capacity = getNumber("tankCapacity");
-  const current = getNumber("tankCurrent");
-  const price = getNumber("tankPrice");
-
-  if (capacity === null || current === null || price === null ||
-      capacity <= 0 || current < 0 || price < 0 || current > capacity) {
-    return error("tankResult","Sprawdź dane. Aktualna ilość paliwa nie może przekraczać pojemności baku.");
-  }
-
-  const needed = capacity - current;
-  const cost = needed * price;
-
-  showResult("tankResult",
-    "Koszt tankowania do pełna<strong>" + money(cost) + "</strong>" +
-    "<small>Potrzebne paliwo: " + number(needed) + " l</small>");
+  const v = valid("tankResult",["tankCapacity","tankCurrent","tankPrice"],a =>
+    a[0] > 0 && a[1] >= 0 && a[1] <= a[0] && a[2] >= 0);
+  if (!v) return;
+  const needed = v[0] - v[1];
+  showResult("tankResult","Koszt tankowania do pełna",money(needed*v[2]),
+    "Potrzebne paliwo: "+number(needed)+" l");
 }
 
 function calculateEV() {
-  const kwh = getNumber("evKwh");
-  const price = getNumber("evPrice");
-
-  if (kwh === null || price === null || kwh < 0 || price < 0) {
-    return error("evResult","Wpisz prawidłową ilość energii i cenę.");
-  }
-
-  const cost = kwh * price;
-
-  showResult("evResult",
-    "Koszt ładowania<strong>" + money(cost) + "</strong>" +
-    "<small>Ilość energii: " + number(kwh) + " kWh</small>");
+  const v = valid("evResult",["evKwh","evPrice"],a => a[0] >= 0 && a[1] >= 0);
+  if (!v) return;
+  showResult("evResult","Koszt ładowania",money(v[0]*v[1]),
+    "Ilość energii: "+number(v[0])+" kWh");
 }
 
 function calculateLease() {
-  const value = getNumber("leaseValue");
-  const initial = getNumber("leaseInitial");
-  const buyout = getNumber("leaseBuyout");
-  const months = getNumber("leaseMonths");
+  const v = valid("leaseResult",
+    ["leaseValue","leaseInitial","leaseBuyout","leaseMonths"],
+    a => a[0] > 0 && a[1] >= 0 && a[2] >= 0 &&
+      a[1] <= 100 && a[2] <= 100 && a[1]+a[2] <= 100 &&
+      Number.isInteger(a[3]) && a[3] > 0);
+  if (!v) return;
 
-  if (value === null || initial === null || buyout === null ||
-      months === null || value <= 0 || initial < 0 ||
-      buyout < 0 || initial >= 100 || buyout >= 100 ||
-      months <= 0 || !Number.isInteger(months) ||
-      initial + buyout > 100) {
-    return error("leaseResult","Sprawdź dane. Okres musi być liczbą całkowitą, a wpłata i wykup muszą być prawidłowe.");
-  }
+  const down = v[0]*v[1]/100;
+  const buyout = v[0]*v[2]/100;
+  const monthly = (v[0]-down-buyout)/v[3];
 
-  const downPayment = value * initial / 100;
-  const finalBuyout = value * buyout / 100;
-  const remaining = value - downPayment - finalBuyout;
-  const monthly = remaining / months;
-
-  showResult("leaseResult",
-    "Orientacyjna rata miesięczna<strong>" + money(monthly) + "</strong>" +
-    "<small>Wpłata początkowa: " + money(downPayment) +
-    "<br>Wykup końcowy: " + money(finalBuyout) +
-    "<br>Łączna kwota bez dodatkowych kosztów: " +
-    money(downPayment + monthly * months + finalBuyout) + "</small>");
+  showResult("leaseResult","Orientacyjna rata miesięczna",money(monthly),
+    "Wpłata początkowa: "+money(down)+
+    "<br>Wykup końcowy: "+money(buyout)+
+    "<br>Łącznie: "+money(v[0])+
+    "<br><br>Model nie uwzględnia oprocentowania ani opłat.");
 }
 
 function calculateTime() {
-  const km = getNumber("timeKm");
-  const speed = getNumber("timeSpeed");
+  const v = valid("timeResult",["timeKm","timeSpeed"],a => a[0] > 0 && a[1] > 0);
+  if (!v) return;
 
-  if (km === null || speed === null || km <= 0 || speed <= 0) {
-    return error("timeResult","Wpisz dystans i średnią prędkość większe od zera.");
-  }
+  const totalMinutes = Math.round(v[0]/v[1]*60);
+  const hours = Math.floor(totalMinutes/60);
+  const minutes = totalMinutes%60;
+  const parts = [];
+  if (hours) parts.push(hours+" godz.");
+  if (minutes || !hours) parts.push(minutes+" min");
 
-  const totalMinutes = Math.round(km / speed * 60);
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-
-  let timeText = "";
-  if (hours > 0) {
-    timeText += hours + (hours === 1 ? " godzina " : " godz. ");
-  }
-  timeText += minutes + " min";
-
-  showResult("timeResult",
-    "Szacowany czas jazdy<strong>" + timeText + "</strong>" +
-    "<small>Bez uwzględnienia postojów, korków i warunków drogowych.</small>");
+  showResult("timeResult","Szacowany czas jazdy",parts.join(" "),
+    "Bez uwzględnienia postojów, korków i warunków drogowych.");
 }
+
+function calculateHundred() {
+  const v = valid("hundredResult",["hundredFuel","hundredPrice"],
+    a => a[0] >= 0 && a[1] >= 0);
+  if (!v) return;
+  showResult("hundredResult","Koszt przejechania 100 km",
+    money(v[0]*v[1]),"Zużycie paliwa: "+number(v[0])+" l");
+}
+
+function calculateAnnual() {
+  const v = valid("annualResult",["annualKm","annualFuel","annualPrice"],
+    a => a[0] >= 0 && a[1] >= 0 && a[2] >= 0);
+  if (!v) return;
+
+  const yearlyKm = v[0]*12;
+  const yearlyLitres = yearlyKm*v[1]/100;
+  const yearlyCost = yearlyLitres*v[2];
+
+  showResult("annualResult","Roczny koszt paliwa",money(yearlyCost),
+    "Roczny przebieg: "+number(yearlyKm)+" km"+
+    "<br>Roczne zużycie: "+number(yearlyLitres)+" l"+
+    "<br>Średnio miesięcznie: "+money(yearlyCost/12));
+}
+
+function calculateCompare() {
+  const v = valid("compareResult",
+    ["compareFuel","compareFuelPrice","compareKwh","compareElectricPrice"],
+    a => a.every(x => x >= 0));
+  if (!v) return;
+
+  const fuelCost = v[0]*v[1];
+  const evCost = v[2]*v[3];
+  const difference = Math.abs(fuelCost-evCost);
+  let conclusion;
+
+  if (fuelCost < evCost) conclusion = "Auto spalinowe jest tańsze w tym porównaniu o "+money(difference)+" na 100 km.";
+  else if (evCost < fuelCost) conclusion = "Auto elektryczne jest tańsze w tym porównaniu o "+money(difference)+" na 100 km.";
+  else conclusion = "Oba warianty mają taki sam koszt energii na 100 km.";
+
+  showResult("compareResult","Porównanie kosztów",
+    "Spalinowy: "+money(fuelCost),
+    "Elektryczny: "+money(evCost)+"<br>"+conclusion+
+    "<br><br>Porównanie nie obejmuje innych kosztów eksploatacji.");
+}
+
+function resetCard(button) {
+  const card = button.closest(".card");
+  card.querySelectorAll("input").forEach(input => input.value = "");
+  const result = card.querySelector(".result");
+  if (result) {
+    result.className = "result";
+    result.innerHTML = "";
+  }
+}
+
+async function copyResult(button) {
+  const result = button.closest(".result");
+  const text = result.innerText.replace("📋 Kopiuj wynik","").trim();
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "✓ Skopiowano";
+  } catch {
+    button.textContent = "Nie udało się skopiować";
+  }
+}
+
+const search = document.getElementById("search");
+const cards = [...document.querySelectorAll(".card")];
+const categoryButtons = [...document.querySelectorAll(".category")];
+let activeCategory = "all";
+
+function filterCards() {
+  const query = search.value.toLowerCase().trim();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchesText = card.dataset.search.includes(query) ||
+      card.innerText.toLowerCase().includes(query);
+    const matchesCategory = activeCategory === "all" ||
+      card.dataset.category === activeCategory;
+    const show = matchesText && matchesCategory;
+    card.style.display = show ? "" : "none";
+    if (show) visible++;
+  });
+
+  document.getElementById("emptySearch").style.display =
+    visible ? "none" : "block";
+}
+
+search.addEventListener("input",filterCards);
+
+categoryButtons.forEach(button => {
+  button.addEventListener("click",() => {
+    categoryButtons.forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    filterCards();
+  });
+});
+
+// Enter w polu formularza uruchamia obliczanie.
+document.querySelectorAll(".card input").forEach(input => {
+  input.addEventListener("keydown",event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      input.closest(".card").querySelector(".calculate").click();
+    }
+  });
+});
 
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
 </html>
+
+
